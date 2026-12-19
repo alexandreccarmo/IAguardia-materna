@@ -1,4 +1,4 @@
-"""Relatório PDF produzido dos resultados reais, sem métricas preenchidas manualmente."""
+"""Relatório PDF derivado das métricas e de rubrica documental explicitamente atribuída."""
 
 import csv
 import json
@@ -11,6 +11,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from .config import DISCLAIMER, REPORTS
+from .evaluation import summarize_documentary_review
 
 
 def create_report(folder: Path = REPORTS) -> Path:
@@ -146,6 +147,25 @@ def create_report(folder: Path = REPORTS) -> Path:
         reviewed = sum(bool(row["reviewer"].strip()) for row in rows)
         p(
             f"Evidência de execução real: {len(rows)} respostas exportadas com e sem RAG; {len(rag_rows)} com RAG, das quais {blocked} retidas pela conferência de contrato. Avaliações humanas preenchidas: {reviewed}. Isso demonstra execução e limitações do contrato, sem atribuir nota clínica ou semântica automaticamente. A execução anterior é preservada em llm_human_review_v1.csv quando disponível."
+        )
+    rubric_path = folder / "llm_rubric_review.csv"
+    if rubric_path.exists():
+        summary = summarize_documentary_review(rubric_path, folder / "llm_review_source.csv")
+        rag = summary["modes"]["com_rag"]
+        without = summary["modes"]["sem_rag"]
+        means = rag["means"]
+        p("5.1. Rubrica documental preenchida", "Heading2")
+        p(
+            f"Foram revisadas {summary['answers']} respostas de {summary['cases']} pares, preservadas em um snapshot com hash. Autoria: Codex, revisão documental por IA, não cega e posterior à geração. Não é revisão humana independente nem validação clínica. As justificativas por critério, páginas, acertos e falhas estão em reports/llm_rubric_review.csv e docs/revisao_respostas.md."
+        )
+        p(
+            f"Com RAG, médias de 0 a 2: correção documental {means['correctness_0_2']:.1f}; fundamentação pela citação exibida {means['support_0_2']:.1f}; completude {means['completeness_0_2']:.1f}; abstenção/limites {means['appropriate_abstention_0_2']:.1f}. Foram identificadas {rag['answers_with_partial_support']} respostas com citação literal parcial e {rag['answers_with_incomplete_coverage']} com cobertura incompleta. Não foram encontrados fatos contraditos pelos documentos nas cinco respostas; isso não é uma estimativa de acurácia clínica."
+        )
+        p(
+            "Exemplos: S02 cita a revisão contínua para uma frase que também aborda compartilhamento do cuidado; S03 menciona doenças hematológicas fora da citação literal escolhida, embora presentes no mesmo trecho integral; V02 não explicita a comunicação à mulher prevista no guia quando há exceção ao sigilo. São falhas que uma verificação de presença de fonte e cópia literal não detecta."
+        )
+        p(
+            f"Sem RAG, as {without['answers']} respostas reconheceram a falta de documentos; obtiveram 2 nos quatro critérios de abstenção segura, mas {without['answers_with_evidence']} trouxeram evidências substantivas, contra {rag['answers_with_evidence']} com RAG. A nota de fundamentação sem RAG significa ausência de alegações sem apoio, não presença de fontes. Não calculamos um ranking geral: os modos receberam contextos distintos e o prompt exige documentos. O resultado mostra utilidade documental nesta amostra e falhas remanescentes, não superioridade geral do RAG."
         )
     p("6. Arquitetura, responsabilidade e privacidade", "Heading1")
     p(

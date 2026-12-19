@@ -4,10 +4,12 @@ import ast
 import csv
 import io
 import json
+import shutil
 import zipfile
 from pathlib import Path
 
 import nbformat
+import pytest
 
 from guardia import data, evaluation
 
@@ -52,3 +54,47 @@ def test_evaluation_export_leaves_human_scores_empty(tmp_path, monkeypatch, retr
     rows = list(csv.DictReader(output.open()))
     assert {row["mode"] for row in rows} == {"com_rag", "sem_rag"}
     assert all(row["correctness_0_2"] == "" and row["reviewer"] == "" for row in rows)
+
+
+def test_documentary_rubric_is_attributed_and_bound_to_real_answers():
+    """A entrega distingue juízo por IA de revisão humana e contabiliza as falhas registradas."""
+    summary = evaluation.summarize_documentary_review(
+        Path("reports/llm_rubric_review.csv"), Path("reports/llm_review_source.csv")
+    )
+    assert summary["review_type"] == "ai_documentary_non_blind"
+    assert summary["answers"] == 10 and summary["cases"] == 5
+    assert summary["modes"]["sem_rag"]["answers_with_evidence"] == 0
+    assert summary["modes"]["com_rag"]["answers_with_evidence"] == 5
+    assert summary["modes"]["com_rag"]["answers_with_partial_support"] == 3
+    assert summary["modes"]["com_rag"]["answers_with_incomplete_coverage"] == 2
+    assert summary["modes"]["com_rag"]["means"]["support_0_2"] == pytest.approx(1.4)
+    original = list(csv.DictReader(Path("reports/llm_review_source.csv").open()))
+    assert all(row["reviewer"] == "" for row in original)
+
+
+@pytest.mark.parametrize("change", ["answer", "source", "score", "author", "missing", "duplicate"])
+def test_documentary_review_rejects_stale_or_unjustified_scores(tmp_path, change):
+    """Não reutilizo notas para respostas alteradas, pares incompletos ou juízos sem autoria."""
+    source = tmp_path / "source.csv"
+    review = tmp_path / "review.csv"
+    shutil.copyfile("reports/llm_review_source.csv", source)
+    with Path("reports/llm_rubric_review.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    if change == "answer":
+        rows[0]["answer"] = '{"evidencias": []}'
+    elif change == "source":
+        source.write_bytes(source.read_bytes() + b"\n")
+    elif change == "score":
+        rows[0]["correctness_0_2"] = "3"
+    elif change == "author":
+        rows[0]["reviewer"] = ""
+    elif change == "missing":
+        rows.pop()
+    elif change == "duplicate":
+        rows.append(rows[0])
+    with review.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(ValueError):
+        evaluation.summarize_documentary_review(review, source)

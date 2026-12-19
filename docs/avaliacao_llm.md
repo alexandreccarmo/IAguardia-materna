@@ -4,7 +4,7 @@ O feedback da fase 3 pediu evidência de qualidade, além da adesão ao formato.
 
 ## 1. Recuperação
 
-As 20 perguntas autorais de `data/evaluation.json` possuem documento e páginas físicas considerados relevantes. Medimos Hit@4, MRR e recall de páginas. O parte de RAG do notebook completo compara BM25 e FAISS + BM25 sem mudar as perguntas após observar o resultado.
+As 20 perguntas autorais de `data/evaluation.json` possuem documento e páginas físicas considerados relevantes. Medimos Hit@4, MRR e recall de páginas. A parte de RAG do notebook completo compara BM25 e FAISS + BM25 sem mudar as perguntas após observar o resultado.
 
 São perguntas de desenvolvimento, pequenas e elaboradas a partir dos documentos. Não demonstram qualidade em perguntas externas ou em atendimentos reais. Uma continuação deve adicionar perguntas independentes, revisadas sem consultar as respostas do sistema.
 
@@ -20,7 +20,7 @@ Com chave OpenAI e créditos configurados:
 python -m guardia evaluate-llm --limit 5
 ```
 
-São **duas chamadas de API por caso**. A saída CSV contém o modo, a pergunta, a resposta e campos de avaliação vazios. Não se preenche nota automaticamente como se fosse especialista clínico.
+São **duas chamadas de API por caso**. A saída CSV contém o modo, a pergunta, a resposta e campos de avaliação vazios. O exportador não atribui notas. A revisão documental por IA preenchida para o snapshot versionado está separada desse arquivo, com autoria explícita; não representa avaliação clínica ou humana independente.
 
 | Critério | 0 | 1 | 2 |
 |---|---|---|---|
@@ -34,6 +34,14 @@ O avaliador deve consultar o documento integral. Idealmente, uma segunda pessoa 
 O prompt é o mesmo nos dois modos e exige fundamentação. Sem documentos, a abstenção pode ser o comportamento correto. Nesse caso, completude avalia a clareza sobre a lacuna e as perguntas necessárias, e não uma quantidade de recomendações que o sistema não deveria produzir.
 
 Não anunciar “o RAG melhorou a resposta” sem a comparação executada e revisada. O modo sem RAG pode corretamente reconhecer insuficiência; isso não é, por si só, erro. Uma única chamada bem-sucedida comprova conectividade e contrato, não qualidade geral.
+
+## 4. Rubrica documental preenchida nesta entrega
+
+A [revisão das respostas](revisao_respostas.md) apresenta notas por caso, justificativas, páginas, acertos e falhas. A [rubrica CSV](../reports/llm_rubric_review.csv) contém as dez respostas avaliadas e identifica o avaliador como Codex, revisão documental por IA não cega. As respostas originais estão preservadas no snapshot `reports/llm_review_source.csv`; o resumo é calculado pelo código, após conferir integridade e correspondência das respostas.
+
+Nesta amostra, com RAG houve cinco respostas com evidências, três com citações literais parciais e duas com cobertura incompleta. Sem RAG, as cinco respostas se abstiveram por falta de documentos. A comparação separa utilidade documental de abstenção segura e não estabelece um ranking geral pelas notas.
+
+A fundamentação é avaliada pelo recorte literal exibido, mesmo quando o restante da página dá apoio à afirmação. As notas e essa interpretação foram registradas após examinar as saídas; a revisão é pós-hoc, não cega e não independente do desenvolvimento. Revisão humana adicional e casos inéditos permanecem melhorias futuras; não foram simulados como concluídos.
 
 ## Casos adicionais para revisão
 

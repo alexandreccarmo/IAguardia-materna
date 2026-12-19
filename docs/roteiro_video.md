@@ -10,7 +10,7 @@ Prepare o ambiente antes de gravar: dependências instaladas, `python -m guardia
 | 5:00–6:00 | Arquitetura | Fluxograma README, mesmo pacote no Colab e no painel |
 | 6:00–10:00 | Jornada completa | Preencher caso fictício, usar OpenAI real, conferir SHAP e fontes, registrar revisão |
 | 10:00–11:00 | Segurança funcional | Dado fora da faixa ou citação inválida em teste: aprovação bloqueada no backend |
-| 11:00–12:00 | Qualidade do RAG e das respostas | BM25 versus híbrido, resultados sem omitir falhas; pares com/sem RAG e rubrica de revisão |
+| 11:00–12:00 | Qualidade do RAG e das respostas | BM25 versus híbrido, resultados sem omitir falhas; pares com/sem RAG, rubrica documental por IA, três citações parciais e duas omissões; explicitar ausência de revisão humana independente |
 | 12:00–13:00 | Auditoria e persistência | Atendimento pendente retomado, revisão registrada, eventos sem relato bruto |
 | 13:00–14:00 | Execução pelo professor | Comandos Docker/venv, README, notebooks e testes |
 | 14:00–15:00 | Limitações e próximos passos | Base estrangeira, sem validação por pessoa, corpus parcial/preliminar, qualidade semântica e vídeo acadêmico |

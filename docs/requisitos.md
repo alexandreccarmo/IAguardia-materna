@@ -27,7 +27,7 @@ Referência: `POSTECH - HACKA IADT - Secretaria - Fase 5.pdf`, fornecido pelo gr
 |---|---|---|
 | Fase 1 | Exploração e discussão superficiais | Auditoria quantitativa, comparação de medianas, correlação, análise de erro e limitações; relatório derivado da execução |
 | Fase 2 | Ausência de documentação arquitetural e de testes | README com fluxo, decisões e responsabilidades; docs de arquitetura e testes; testes com docstrings |
-| Fase 3 | Avaliação mais voltada ao formato e poucos exemplos variados | Separação entre recuperação, contrato e semântica; casos de saúde e segurança; exportação de respostas com/sem RAG para revisão |
+| Fase 3 | Avaliação mais voltada ao formato e poucos exemplos variados | Separação entre recuperação, contrato e semântica; 20 perguntas de saúde e segurança; rubrica preenchida de dez respostas com/sem RAG, com acertos e falhas. Revisão documental por IA explicitamente atribuída; diversidade adversarial real e revisão humana independente permanecem limitadas |
 | Fase 4 | Dependência de dados sintéticos e falta de evidência real | ML treinado e avaliado com base real; documento e embeddings reais; casos fictícios restritos à demonstração, sem alegar validação clínica |
 
 ## Diferenciais com escopo controlado

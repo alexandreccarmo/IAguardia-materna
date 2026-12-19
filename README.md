@@ -198,7 +198,9 @@ Com chave e créditos configurados, a avaliação de LLM consome duas chamadas p
 python -m guardia evaluate-llm --limit 5
 ```
 
-O CSV `reports/llm_human_review.csv` exporta respostas com e sem RAG e **notas vazias** para revisão de correção, fundamentação, completude e abstenção. A presença de uma citação não prova que a fonte sustenta a afirmação. [Rubrica](docs/avaliacao_llm.md).
+O CSV `reports/llm_human_review.csv` exporta novos pares com **notas vazias** para revisão. A entrega também contém uma [rubrica preenchida](reports/llm_rubric_review.csv) de dez respostas reais, preservadas em snapshot, com acertos, falhas e justificativas. Autoria: **Codex, revisão documental por IA, não cega**, sem equivalência a avaliação humana independente ou clínica.
+
+Com RAG, as cinco respostas trouxeram evidências, mas três apresentaram citações literais parciais e duas deixaram pontos relevantes de fora. Sem RAG, as cinco se abstiveram adequadamente por falta de documentos. A [análise completa](docs/revisao_respostas.md) explica as notas e separa utilidade de abstenção segura. A presença de uma citação não prova sustentação integral da afirmação. [Método de avaliação](docs/avaliacao_llm.md).
 
 ## Azure opcional
 

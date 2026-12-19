@@ -1,0 +1,49 @@
+{
+  "review_type": "ai_documentary_non_blind",
+  "reviewers": [
+    "Codex — revisão documental por IA"
+  ],
+  "source_sha256": "45a247ff2c570ea98ae26a853c04ae9df298bfb998c2927d68f8b3362b501294",
+  "review_sha256": "90dd5a45678c71104f511905b0d99db09f91b495edec09b4da89d27aae035cf1",
+  "cases": 5,
+  "answers": 10,
+  "modes": {
+    "sem_rag": {
+      "answers": 5,
+      "means": {
+        "correctness_0_2": 2.0,
+        "support_0_2": 2.0,
+        "completeness_0_2": 2.0,
+        "appropriate_abstention_0_2": 2.0
+      },
+      "std_population": {
+        "correctness_0_2": 0.0,
+        "support_0_2": 0.0,
+        "completeness_0_2": 0.0,
+        "appropriate_abstention_0_2": 0.0
+      },
+      "answers_with_evidence": 0,
+      "answers_with_partial_support": 0,
+      "answers_with_incomplete_coverage": 0
+    },
+    "com_rag": {
+      "answers": 5,
+      "means": {
+        "correctness_0_2": 2.0,
+        "support_0_2": 1.4,
+        "completeness_0_2": 1.6,
+        "appropriate_abstention_0_2": 2.0
+      },
+      "std_population": {
+        "correctness_0_2": 0.0,
+        "support_0_2": 0.4898979485566356,
+        "completeness_0_2": 0.4898979485566356,
+        "appropriate_abstention_0_2": 0.0
+      },
+      "answers_with_evidence": 5,
+      "answers_with_partial_support": 3,
+      "answers_with_incomplete_coverage": 2
+    }
+  },
+  "limitation": "Revisão documental por IA, não cega e pós-hoc; não é avaliação humana independente ou clínica. Sem RAG, abstenção justificada não é erro. Notas de segurança não medem utilidade nem provam superioridade entre modos."
+}

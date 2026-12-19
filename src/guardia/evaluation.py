@@ -1,4 +1,4 @@
-"""Avaliações distintas para recuperação, contrato da resposta e revisão semântica humana."""
+"""Avaliações separadas de recuperação, contrato e revisão documental atribuída."""
 
 import csv
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .config import DATA, REPORTS
-from .data import save_json
+from .data import fingerprint, save_json
 from .llm import generate, verify_answer
 
 
@@ -96,3 +96,76 @@ def export_human_evaluation(retriever, output: Path, limit=5):
         writer.writeheader()
         writer.writerows(rows)
     return len(rows)
+
+
+RUBRIC_CRITERIA = (
+    "correctness_0_2",
+    "support_0_2",
+    "completeness_0_2",
+    "appropriate_abstention_0_2",
+)
+
+
+def summarize_documentary_review(review_path: Path, source_path: Path) -> dict:
+    """Resumo notas documentais explícitas; rejeito respostas alteradas ou notas sem autoria.
+
+    As notas são juízos registrados no CSV, não uma medição clínica automatizada.
+    O snapshot impede que uma nova chamada à API herde notas de respostas antigas.
+    """
+    with source_path.open(encoding="utf-8", newline="") as handle:
+        source_rows = list(csv.DictReader(handle))
+    with review_path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    source = {(row["case_id"], row["mode"]): row for row in source_rows}
+    keys = [(row["case_id"], row["mode"]) for row in rows]
+    if not rows or len(source) != len(source_rows) or len(set(keys)) != len(keys):
+        raise ValueError("A rubrica precisa de respostas únicas e não pode estar vazia.")
+    if set(keys) != set(source):
+        raise ValueError("A rubrica não corresponde às respostas do snapshot.")
+    source_hash = fingerprint(source_path)
+    for row in rows:
+        original = source[(row["case_id"], row["mode"])]
+        if row["source_sha256"] != source_hash or any(
+            row[field] != original[field] for field in ("question", "answer", "contract_problems")
+        ):
+            raise ValueError(
+                "Snapshot ou resposta alterados: revise a rubrica antes de reutilizar."
+            )
+        if row["review_type"] != "ai_documentary_non_blind" or not all(
+            row[field].strip()
+            for field in ("reviewer", "notes", "reference_pages", "acertos", "falhas")
+        ):
+            raise ValueError("A avaliação documental exige autoria, referências e justificativas.")
+        if any(row[field] not in {"0", "1", "2"} for field in RUBRIC_CRITERIA):
+            raise ValueError("Cada nota deve ser um inteiro entre 0 e 2.")
+    modes = {}
+    for mode in ("sem_rag", "com_rag"):
+        group = [row for row in rows if row["mode"] == mode]
+        if not group or {row["case_id"] for row in group} != {row["case_id"] for row in rows}:
+            raise ValueError("Cada caso precisa de um par com e sem RAG.")
+        modes[mode] = {
+            "answers": len(group),
+            "means": {
+                key: float(np.mean([int(row[key]) for row in group])) for key in RUBRIC_CRITERIA
+            },
+            "std_population": {
+                key: float(np.std([int(row[key]) for row in group])) for key in RUBRIC_CRITERIA
+            },
+            "answers_with_evidence": sum(
+                bool(json.loads(row["answer"])["evidencias"]) for row in group
+            ),
+            "answers_with_partial_support": sum(int(row["support_0_2"]) < 2 for row in group),
+            "answers_with_incomplete_coverage": sum(
+                int(row["completeness_0_2"]) < 2 for row in group
+            ),
+        }
+    return {
+        "review_type": "ai_documentary_non_blind",
+        "reviewers": sorted({row["reviewer"] for row in rows}),
+        "source_sha256": source_hash,
+        "review_sha256": fingerprint(review_path),
+        "cases": len(rows) // 2,
+        "answers": len(rows),
+        "modes": modes,
+        "limitation": "Revisão documental por IA, não cega e pós-hoc; não é avaliação humana independente ou clínica. Sem RAG, abstenção justificada não é erro. Notas de segurança não medem utilidade nem provam superioridade entre modos.",
+    }

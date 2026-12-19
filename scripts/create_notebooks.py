@@ -91,7 +91,7 @@ def make(title, introduction, steps, name):
         )
     cells.append(
         nbf.v4.new_markdown_cell(
-            "## Conclusões e limitações\n\nNeste projeto, eu integro classificação de dados estruturados, explicabilidade com SHAP, recuperação de documentos oficiais e um fluxo com revisão humana persistente. A aplicação web e este notebook utilizam o mesmo pacote Python.\n\nA avaliação separa perfis entre treino e teste e compara os classificadores com uma referência de classe majoritária. Os rótulos da base UCI não representam desfechos clínicos prospectivos; por isso, os resultados não comprovam capacidade de prever complicações em gestantes brasileiras.\n\nNa recuperação, eu comparo BM25 e FAISS + BM25 pelas mesmas perguntas de referência. As métricas medem o encontro de fontes e páginas, sem comprovar a qualidade clínica das respostas. A avaliação opcional da OpenAI exporta respostas com e sem RAG para análise humana; notas não preenchidas não são tratadas como evidência de melhoria.\n\nO fluxo mantém os atendimentos fictícios pendentes até uma revisão explícita. Os testes verificam o comportamento do software e seus contratos; não substituem validação clínica. O OCR Azure permanece opcional e sua integração real não foi validada com credenciais neste ambiente.\n\n## Aplicação web local\n\nO notebook demonstra treinamento, avaliação e fluxo pelo código Python. Para utilizar os formulários e consultar o histórico, eu executo a aplicação na minha máquina com Docker, seguindo o README, e acesso **http://localhost:8501**.\n\nA execução no Colab não inicia o painel da minha máquina nem transfere automaticamente os modelos e atendimentos. O Docker prepara seus próprios artefatos e mantém o histórico em volumes locais. A chave cadastrada nos Secrets do Colab também não é transferida: para geração real no painel, eu configuro o arquivo `.env` local.\n\nO código e as instruções de reprodução estão no GitHub. A cópia salva no Drive é independente do repositório."
+            "## Conclusões e limitações\n\nNeste projeto, eu integro classificação de dados estruturados, explicabilidade com SHAP, recuperação de documentos oficiais e um fluxo com revisão humana persistente. A aplicação web e este notebook utilizam o mesmo pacote Python.\n\nA avaliação separa perfis entre treino e teste e compara os classificadores com uma referência de classe majoritária. Os rótulos da base UCI não representam desfechos clínicos prospectivos; por isso, os resultados não comprovam capacidade de prever complicações em gestantes brasileiras.\n\nNa recuperação, eu comparo BM25 e FAISS + BM25 pelas mesmas perguntas de referência. As métricas medem o encontro de fontes e páginas, sem comprovar a qualidade clínica das respostas. A avaliação opcional da OpenAI exporta novos pares para revisão. Uma rubrica documental por IA já preenchida está versionada separadamente: nas cinco respostas com RAG foram identificadas três citações parciais e duas coberturas incompletas, apesar de todas passarem na checagem automática. A revisão não é humana independente nem comprova superioridade geral do RAG.\n\nO fluxo mantém os atendimentos fictícios pendentes até uma revisão explícita. Os testes verificam o comportamento do software e seus contratos; não substituem validação clínica. O OCR Azure permanece opcional e sua integração real não foi validada com credenciais neste ambiente.\n\n## Aplicação web local\n\nO notebook demonstra treinamento, avaliação e fluxo pelo código Python. Para utilizar os formulários e consultar o histórico, eu executo a aplicação na minha máquina com Docker, seguindo o README, e acesso **http://localhost:8501**.\n\nA execução no Colab não inicia o painel da minha máquina nem transfere automaticamente os modelos e atendimentos. O Docker prepara seus próprios artefatos e mantém o histórico em volumes locais. A chave cadastrada nos Secrets do Colab também não é transferida: para geração real no painel, eu configuro o arquivo `.env` local.\n\nO código e as instruções de reprodução estão no GitHub. A cópia salva no Drive é independente do repositório."
         )
     )
     notebook.cells = cells
@@ -272,6 +272,30 @@ make(
         print("Respostas exportadas:", rows, "Arquivo:", output)
     else:
         print("Geração real não executada neste bloco. Não atribuo métricas à LLM sem avaliação.")
+    """,
+        ),
+        (
+            "Examino a rubrica preenchida e as falhas das respostas",
+            "Eu examino uma revisão documental por IA das dez respostas versionadas, com notas, acertos, falhas e referências. Ela não é uma revisão humana independente. O snapshot congela as respostas avaliadas: uma nova execução paga gera outras respostas, que precisam de outra revisão. Eu separo abstenção segura de utilidade e não uso soma das notas para ranquear os modos. Este bloco não consome a API. As justificativas completas estão em docs/revisao_respostas.md e no CSV exibido.",
+            """
+    import pandas as pd
+    from guardia.evaluation import RUBRIC_CRITERIA, summarize_documentary_review
+    review_path = REPORTS / "llm_rubric_review.csv"
+    snapshot_path = REPORTS / "llm_review_source.csv"
+    review_summary = summarize_documentary_review(review_path, snapshot_path)
+    save_json(REPORTS / "llm_rubric_summary.json", review_summary)
+    print("Autoria: Codex — revisão documental por IA, não cega; não é validação clínica.")
+    display(pd.DataFrame([
+        {"modo": mode, "respostas": values["answers"],
+         "com evidências": values["answers_with_evidence"],
+         "citação parcial": values["answers_with_partial_support"],
+         "cobertura incompleta": values["answers_with_incomplete_coverage"],
+         **values["means"]}
+        for mode, values in review_summary["modes"].items()
+    ]))
+    reviewed_answers = pd.read_csv(review_path)
+    display(reviewed_answers[["case_id", "mode", *RUBRIC_CRITERIA, "acertos", "falhas"]])
+    print(review_summary["limitation"])
     """,
         ),
     ],

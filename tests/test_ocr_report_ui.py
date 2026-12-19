@@ -80,6 +80,7 @@ def test_report_separates_retrieval_contract_and_human_review(training_result):
     """O PDF deve distinguir busca, citações e notas humanas, sem inventar avaliação clínica."""
     import csv
     import json
+    import shutil
 
     from guardia.report import create_report
 
@@ -96,6 +97,14 @@ def test_report_separates_retrieval_contract_and_human_review(training_result):
     text = " ".join(p.extract_text() for p in PdfReader(create_report(reports)).pages)
     assert "2 respostas exportadas" in text
     assert "Avaliações humanas preenchidas: 0" in text
+    # Notas documentais por IA não podem aumentar a contagem de avaliações humanas.
+    for name in ("llm_rubric_review.csv", "llm_review_source.csv"):
+        shutil.copyfile(Path("reports") / name, reports / name)
+    text = " ".join(p.extract_text() for p in PdfReader(create_report(reports)).pages)
+    text = " ".join(text.split())
+    assert "Avaliações humanas preenchidas: 0" in text
+    assert "revisão documental por IA" in text
+    assert "3 respostas com citação literal parcial" in text
 
 
 def test_streamlit_case_and_persistent_review(
