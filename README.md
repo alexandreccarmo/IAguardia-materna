@@ -4,6 +4,19 @@ Projeto acadêmico FIAP, IA para Devs, Fase 5. Aplicação inteiramente em **Pyt
 
 **Sem validação clínica. Use somente casos fictícios na interface.** O modelo reproduz rótulos de pesquisa: não diagnostica, não prevê complicações validadas e não autoriza conduta clínica ou decisão de proteção.
 
+## Links e materiais para entrega
+
+| Material | Link / situação |
+|---|---|
+| Código-fonte, Dockerfile, testes e documentação | [Repositório GitHub](https://github.com/alexandreccarmo/IAguardia-materna) |
+| Experimentos completos e treinamento | [Executar notebook no Google Colab](https://colab.research.google.com/github/alexandreccarmo/IAguardia-materna/blob/main/notebooks/Guardia_AI_completo.ipynb) |
+| Relatório técnico em PDF | [Abrir relatório](https://github.com/alexandreccarmo/IAguardia-materna/blob/main/reports/relatorio_tecnico.pdf) |
+| Vídeo demonstrativo de até 15 minutos | **Pendente de gravação e publicação no YouTube ou Vimeo**, como público ou não listado. [Roteiro](docs/roteiro_video.md) |
+
+Conforme o enunciado, a entrega reúne o repositório, o relatório técnico e o vídeo. O link do Colab facilita a reprodução dos experimentos e complementa o repositório. Se a plataforma solicitar o PDF como arquivo, anexe também `reports/relatorio_tecnico.pdf`.
+
+Para avaliar a interface, siga **Executar com Docker** e abra `http://localhost:8501` na máquina que executa o container. Para avaliar os experimentos, siga **Google Colab**. As duas formas de execução são independentes; não há endereço público da aplicação web.
+
 ## O que a aplicação faz
 
 1. Recebe indicadores de saúde e um relato fictício.

@@ -5,12 +5,12 @@ Referência: `POSTECH - HACKA IADT - Secretaria - Fase 5.pdf`, fornecido pelo gr
 | Exigência | Implementação | Evidência de revisão |
 |---|---|---|
 | Saúde e segurança da mulher em um cenário principal | Atendimento fictício à gestante com dados estruturados e relato | Interface e parte de fluxo do notebook completo |
-| Explorar e preparar uma base relacionada ao tema | UCI Maternal Health Risk real; auditoria de repetição, conflito e unidade | Notebook 01, `data.py`, relatório |
+| Explorar e preparar uma base relacionada ao tema | UCI Maternal Health Risk real; auditoria de repetição, conflito e unidade | Parte de dados e modelos do notebook completo, `data.py`, relatório |
 | Treinar pelo menos dois modelos | Regressão Logística e Random Forest; baseline adicional | `ml.py`, `reports/metrics.json` |
 | Comparar métricas e discutir erros | Métricas por classe, F1 macro, recall high risk e matrizes | Relatório gerado e parte de dados e modelos do notebook completo |
 | Interpretação do resultado | SHAP do modelo selecionado | `explain`, botão da interface e teste |
 | Integração com LLM | OpenAI real por LangChain e Responses API | `llm.py`, teste real registrado separadamente |
-| RAG | Documentos oficiais com página, E5, FAISS e BM25 | Notebook 02 e proveniência |
+| RAG | Documentos oficiais com página, E5, FAISS e BM25 | Parte de RAG do notebook completo e proveniência |
 | LangChain ou LangGraph no fluxo principal | Ambos; LangGraph com interrupção persistente | `workflow.py`, teste de retomada por nova instância |
 | Apoio ao profissional, sem decisão automática | Revisão obrigatória; backend bloqueia aprovação com problemas | Testes de workflow e interface |
 | Registros das análises | SQLite, checkpoints e eventos técnicos | Tela de histórico e auditoria |
