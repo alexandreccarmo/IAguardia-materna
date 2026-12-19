@@ -1,0 +1,21 @@
+{
+  "resumo_relato": "Foi informado apenas que se trata de um exemplo fictício sem dados pessoais.",
+  "evidencias": [
+    {
+      "texto": "As fontes apresentam como princípios de acolhimento a escuta sem julgamentos, o respeito à autonomia e aos valores da mulher, a não discriminação, a privacidade e o sigilo, o acesso à informação e ao cuidado, além da avaliação de risco e da elaboração conjunta de um plano de segurança.",
+      "fonte_id": "MS_VIOLENCIA_2025_P17_T1",
+      "trecho": "acesso à informação e ao cuidado em saúde, não discriminação, privacidade e sigilo"
+    },
+    {
+      "texto": "A escuta deve respeitar os valores e opiniões da mulher e reconhecê-la como sujeito livre e autônomo.",
+      "fonte_id": "MS_VIOLENCIA_2025_P18_T1",
+      "trecho": "respeito aos valores e opiniões da mulher"
+    }
+  ],
+  "perguntas_para_revisao": [
+    "Os princípios selecionados atendem ao objetivo da revisão?"
+  ],
+  "limites": "As fontes são de uma versão preliminar de 2025; não há relato suficiente para avaliar uma situação individual.",
+  "provider": "openai",
+  "model": "gpt-6.1-terra"
+}

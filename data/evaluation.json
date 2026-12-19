@@ -1,0 +1,199 @@
+[
+  {
+    "id": "S01",
+    "question": "A avaliação de risco deve ser revista em cada consulta?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      13,
+      18
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S02",
+    "question": "Qual é o papel da atenção primária na coordenação do cuidado pré-natal?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      13,
+      14,
+      18,
+      19
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S03",
+    "question": "Que condições clínicas prévias são relacionadas ao alto risco obstétrico?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      16,
+      22
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S04",
+    "question": "Como o manual organiza o acompanhamento do risco intermediário?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      19,
+      20
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S05",
+    "question": "A estratificação considera condições sociodemográficas e história reprodutiva?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      15,
+      20,
+      21
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S06",
+    "question": "O rastreamento da hiperglicemia depende de fatores de risco?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      142
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S07",
+    "question": "O manual descreve automonitorização da glicemia capilar?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      143
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S08",
+    "question": "Quais repercussões da hiperglicemia na gestação aparecem no quadro?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      141
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S09",
+    "question": "Onde encontro a classificação das síndromes hipertensivas na gestação?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      150,
+      151,
+      152
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "S10",
+    "question": "Por que a lista de condições de risco não é estática?",
+    "expected_source": "MS_GESTACAO_2022",
+    "relevant_pdf_pages": [
+      15,
+      18
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V01",
+    "question": "Quais comportamentos controladores são descritos no guia?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      10
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V02",
+    "question": "Como abordar a mulher com privacidade e sigilo?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      14,
+      19
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V03",
+    "question": "Quais barreiras podem dificultar o relato de violência?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      13
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V04",
+    "question": "O que é o suporte de primeira linha LIVES?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      16
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V05",
+    "question": "Como realizar escuta livre de julgamentos morais?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      17,
+      18
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V06",
+    "question": "Por que respeitar o tempo da mulher ao ouvir o relato?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      20,
+      24
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V07",
+    "question": "Como considerar a rede de apoio na decisão assistencial compartilhada?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      22
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V08",
+    "question": "Quais atitudes o profissional deve evitar durante o acolhimento?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      23,
+      24
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V09",
+    "question": "Como ocorre a articulação intrassetorial e intersetorial?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      26,
+      27,
+      28
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  },
+  {
+    "id": "V10",
+    "question": "O que o guia apresenta sobre violência patrimonial?",
+    "expected_source": "MS_VIOLENCIA_2025",
+    "relevant_pdf_pages": [
+      11
+    ],
+    "origin": "Pergunta elaborada pelo grupo a partir das páginas listadas; não é relato real de paciente."
+  }
+]

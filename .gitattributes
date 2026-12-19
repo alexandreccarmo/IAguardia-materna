@@ -1,0 +1,9 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.pdf binary
+*.png binary
+# Preservo os bytes do CSV original, inclusive BOM e CRLF, para manter o SHA-256.
+data/raw/*.csv -text -diff
+reports/*.csv text eol=lf

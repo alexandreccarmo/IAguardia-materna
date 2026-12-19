@@ -1,0 +1,10 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "retrieval": "FAISS + BM25",
+  "status": "pendente",
+  "citation_problems": [],
+  "sources": 4,
+  "persisted": true,
+  "review": "Não realizada: execução corretamente interrompida para revisão humana."
+}

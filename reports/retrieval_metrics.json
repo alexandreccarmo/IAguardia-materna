@@ -1,0 +1,510 @@
+{
+  "cases": 20,
+  "k": 4,
+  "hit_at_k": 0.95,
+  "mrr": 0.8083333333333332,
+  "page_recall_at_k": 0.7625,
+  "details": [
+    {
+      "id": "S01",
+      "question": "A avaliação de risco deve ser revista em cada consulta?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 0.5,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 13
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 21
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 27
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "Qual é o papel da atenção primária na coordenação do cuidado pré-natal?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 0.75,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 13
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 18
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 14
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "Que condições clínicas prévias são relacionadas ao alto risco obstétrico?",
+      "hit": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_recall": 0.5,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 15
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 19
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 16
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "Como o manual organiza o acompanhamento do risco intermediário?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 0.5,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 19
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 18
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 26
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "question": "A estratificação considera condições sociodemográficas e história reprodutiva?",
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "page_recall": 0.3333333333333333,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 19
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 15
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 25
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "question": "O rastreamento da hiperglicemia depende de fatores de risco?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 142
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 147
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 144
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "question": "O manual descreve automonitorização da glicemia capilar?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 143
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 147
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 142
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 144
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "question": "Quais repercussões da hiperglicemia na gestação aparecem no quadro?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 141
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 152
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 147
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 142
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "question": "Onde encontro a classificação das síndromes hipertensivas na gestação?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 0.6666666666666666,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 151
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 150
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 16
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 155
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "question": "Por que a lista de condições de risco não é estática?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 0.5,
+      "retrieved": [
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 15
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 20
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 21
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "question": "Quais comportamentos controladores são descritos no guia?",
+      "hit": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 18
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 144
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 10
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "question": "Como abordar a mulher com privacidade e sigilo?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 14
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 16
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 21
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "question": "Quais barreiras podem dificultar o relato de violência?",
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 24
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 13
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 19
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "question": "O que é o suporte de primeira linha LIVES?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 16
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 22
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 26
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "question": "Como realizar escuta livre de julgamentos morais?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 17
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 18
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 16
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "question": "Por que respeitar o tempo da mulher ao ouvir o relato?",
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "page_recall": 0.5,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 19
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 20
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 22
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "id": "V07",
+      "question": "Como considerar a rede de apoio na decisão assistencial compartilhada?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 22
+        },
+        {
+          "source": "MS_GESTACAO_2022",
+          "page": 14
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 16
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "id": "V08",
+      "question": "Quais atitudes o profissional deve evitar durante o acolhimento?",
+      "hit": false,
+      "reciprocal_rank": 0,
+      "page_recall": 0.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 19
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 18
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 16
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "id": "V09",
+      "question": "Como ocorre a articulação intrassetorial e intersetorial?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 26
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 28
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 22
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "question": "O que o guia apresenta sobre violência patrimonial?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "page_recall": 1.0,
+      "retrieved": [
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 11
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 17
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 18
+        },
+        {
+          "source": "MS_VIOLENCIA_2025",
+          "page": 20
+        }
+      ]
+    }
+  ],
+  "limitation": "Conjunto de desenvolvimento autoral pequeno. Não é teste clínico externo nem benchmark independente."
+}

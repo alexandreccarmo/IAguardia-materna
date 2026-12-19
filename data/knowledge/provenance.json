@@ -1,0 +1,46 @@
+[
+  {
+    "id": "MS_GESTACAO_2022",
+    "title": "Manual de Gestação de Alto Risco",
+    "publisher": "Ministério da Saúde",
+    "edition": "2022",
+    "url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_gestacao_alto_risco.pdf",
+    "file": "gestacao.pdf",
+    "pdf_pages": [
+      [
+        13,
+        26
+      ],
+      [
+        141,
+        176
+      ]
+    ],
+    "topic": "saude",
+    "note": "Recorte de estratificação de risco, diabetes e síndromes hipertensivas. Página é a posição física no PDF, contada a partir de 1. Consultar atualização antes de qualquer uso assistencial.",
+    "sha256": "a09c39c0409d86b040f2ef0d424b207b7379b762e7675b09a03be28485802e96",
+    "total_pdf_pages": 694,
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "MS_VIOLENCIA_2025",
+    "title": "Guia prático de cuidado à mulher em situação de violência",
+    "publisher": "Ministério da Saúde",
+    "edition": "2025 - versão preliminar identificada no arquivo",
+    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2025/guia-pratico-de-cuidado-a-mulher-em-situacao-de-violencia.pdf",
+    "file": "violencia.pdf",
+    "pdf_pages": [
+      [
+        9,
+        32
+      ]
+    ],
+    "topic": "seguranca",
+    "note": "Material preliminar: a versão é exibida ao profissional. Recorte de identificação, acolhimento, sigilo e articulação de rede; não automatiza denúncia ou decisão de proteção.",
+    "sha256": "d1159d9571a0cf192267255b8c904c9962a5f33a79f3a367cb9a4b89a9cd98c4",
+    "total_pdf_pages": 53,
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+]

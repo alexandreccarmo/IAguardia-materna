@@ -1,0 +1,8 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "tested": true,
+  "success": true,
+  "citation_problems": [],
+  "fictional_input": true
+}
