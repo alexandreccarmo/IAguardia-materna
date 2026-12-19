@@ -4,7 +4,7 @@ O feedback da fase 3 pediu evidência de qualidade, além da adesão ao formato.
 
 ## 1. Recuperação
 
-As 20 perguntas autorais de `data/evaluation.json` possuem documento e páginas físicas considerados relevantes. Medimos Hit@4, MRR e recall de páginas. O notebook 02 compara BM25 e FAISS + BM25 sem mudar as perguntas após observar o resultado.
+As 20 perguntas autorais de `data/evaluation.json` possuem documento e páginas físicas considerados relevantes. Medimos Hit@4, MRR e recall de páginas. O parte de RAG do notebook completo compara BM25 e FAISS + BM25 sem mudar as perguntas após observar o resultado.
 
 São perguntas de desenvolvimento, pequenas e elaboradas a partir dos documentos. Não demonstram qualidade em perguntas externas ou em atendimentos reais. Uma continuação deve adicionar perguntas independentes, revisadas sem consultar as respostas do sistema.
 

@@ -100,15 +100,13 @@ Abra http://localhost:8501. Para testar sem baixar os pesos, execute `python -m 
 
 ## Google Colab
 
-| Notebook | Conteúdo e link |
-|---|---|
-| [01 — Dados e modelos](notebooks/01_dados_e_modelos.ipynb) | [Abrir no Colab](https://colab.research.google.com/github/alexandreccarmo/IAguardia-materna/blob/main/notebooks/01_dados_e_modelos.ipynb): auditoria, treinamento, métricas e SHAP |
-| [02 — RAG e avaliação](notebooks/02_rag_e_avaliacao.ipynb) | [Abrir no Colab](https://colab.research.google.com/github/alexandreccarmo/IAguardia-materna/blob/main/notebooks/02_rag_e_avaliacao.ipynb): fontes, FAISS + BM25 e avaliações |
-| [03 — Fluxo e revisão](notebooks/03_fluxo_e_revisao.ipynb) | [Abrir no Colab](https://colab.research.google.com/github/alexandreccarmo/IAguardia-materna/blob/main/notebooks/03_fluxo_e_revisao.ipynb): atendimento, pausa persistente e testes |
+Use o [notebook completo](notebooks/Guardia_AI_completo.ipynb), com todas as etapas em sequência: dados e modelos, SHAP, RAG e avaliação, atendimento com revisão humana, testes e relatório.
 
-Os links exigem publicação dos arquivos e acesso ao repositório. Se estiver privado, baixe o `.ipynb`, importe no Colab e configure `GIT_TOKEN` nos Secrets com permissão de leitura. Para a LLM, configure `OPENAI_API_KEY` nos Secrets e permita acesso ao notebook. Tokens não são incluídos na URL do Git.
+**[Abrir o projeto completo no Colab](https://colab.research.google.com/github/alexandreccarmo/IAguardia-materna/blob/main/notebooks/Guardia_AI_completo.ipynb)**
 
-Cada bloco Python tem explicação anterior **em primeira pessoa**, com objetivo, decisões e limitações. Execute de cima para baixo, começando pelo notebook 01. Use CPU; GPU não é necessária. O notebook 03 prepara artefatos em um runtime novo. Os notebooks importam o mesmo pacote da aplicação e registram o commit executado.
+Abra o link, escolha **Arquivo → Salvar uma cópia no Drive**, conecte uma sessão com CPU e execute os blocos de cima para baixo. Cada bloco Python tem explicação anterior **em primeira pessoa**, com objetivo, decisões e limitações. A instalação inicial precisa de internet e pode demorar. Se o Colab solicitar reinício após instalar os pacotes, reinicie e execute novamente a preparação do ambiente.
+
+O notebook importa o mesmo pacote da aplicação e registra o commit executado. Para os blocos opcionais de geração real, configure `OPENAI_API_KEY` nos Secrets e permita acesso ao notebook; esses blocos permanecem desativados por padrão. O restante pode ser executado sem chave OpenAI. Se o repositório estiver privado, importe o `.ipynb` e configure `GIT_TOKEN` nos Secrets com permissão de leitura. Tokens não são incluídos na URL do Git.
 
 Salvar no Drive **não** atualiza o GitHub. O runtime do Colab é temporário; exporte resultados que queira conservar. Docker roda na máquina do avaliador; Colab não hospeda o painel.
 
@@ -208,7 +206,7 @@ Cada teste descreve o comportamento protegido. A suíte roda sem rede, chave ou 
 app.py                 interface Streamlit em Python
 src/guardia/           pacote compartilhado com Colab
 tests/                 testes documentados
-notebooks/             três roteiros em primeira pessoa
+notebooks/             notebook completo em primeira pessoa
 data/raw/              CSV UCI; PDFs baixados fora do Git
 data/knowledge/        corpus público e proveniência
 data/evaluation.json   perguntas e páginas de referência

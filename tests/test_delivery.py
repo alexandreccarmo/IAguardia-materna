@@ -15,7 +15,7 @@ from guardia import data, evaluation
 def test_all_notebook_code_cells_have_explanation_and_valid_python():
     """Cada bloco que o aluno vai revisar precisa de explicação anterior, sem comandos mágicos ocultos."""
     paths = list(Path("notebooks").glob("*.ipynb"))
-    assert len(paths) == 3
+    assert {p.name for p in paths} == {"Guardia_AI_completo.ipynb"}
     for path in paths:
         book = nbformat.read(path, as_version=4)
         nbformat.validate(book)

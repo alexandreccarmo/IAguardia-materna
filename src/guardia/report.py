@@ -17,6 +17,8 @@ def create_report(folder: Path = REPORTS) -> Path:
     metrics = json.loads((folder / "metrics.json").read_text())
     styles = getSampleStyleSheet()
     styles["BodyText"].leading = 15
+    styles["Heading1"].keepWithNext = True
+    styles["Heading2"].keepWithNext = True
     story = []
 
     def p(text, style="BodyText"):

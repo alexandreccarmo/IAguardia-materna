@@ -6,6 +6,7 @@ from textwrap import dedent
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
+PARTS = []
 SETUP = """
 import os
 import subprocess
@@ -39,6 +40,10 @@ if NO_COLAB:
             del env
         del token
     subprocess.run(["git", "-C", str(ROOT), "checkout", REVISION], check=True)
+    # Eu uso somente CPU e retiro bibliotecas multimodais que este projeto não utiliza.
+    # Isso evita conflito entre versões de torch, torchvision e torchaudio no Colab.
+    subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchvision", "torchaudio"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "--index-url", "https://download.pytorch.org/whl/cpu", "torch==2.16.0"], check=True)
     # Instalo o projeto; todas as demais células importam esse mesmo pacote.
     subprocess.run([sys.executable, "-m", "pip", "install", "-r", str(ROOT / "requirements-dev.txt")], check=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "--no-build-isolation", "--no-deps", "-e", str(ROOT)], check=True)
@@ -86,7 +91,7 @@ def make(title, introduction, steps, name):
         "language_info": {"name": "python", "version": "3.12"},
         "colab": {"name": name},
     }
-    nbf.write(notebook, ROOT / "notebooks" / name)
+    PARTS.append(notebook)
 
 
 make(
@@ -270,7 +275,7 @@ make(
     [
         (
             "Verifico os artefatos necessários",
-            "Eu uso o modelo e o índice produzidos nos notebooks anteriores. Se estiver num novo runtime, preparo novamente pelo mesmo comando usado no Docker. Os checkpoints do Colab desaparecem ao encerrar o runtime, a menos que eu os exporte para um local persistente.",
+            "Eu uso o modelo e o índice produzidos nas partes anteriores deste notebook. Se estiver num novo runtime, preparo novamente pelo mesmo comando usado no Docker. Os checkpoints do Colab desaparecem ao encerrar o runtime, a menos que eu os exporte para um local persistente.",
             """
     import json
     from guardia.config import ARTIFACTS
@@ -285,7 +290,7 @@ make(
         ),
         (
             "Inicio um caso fictício",
-            "Eu registro somente dados encenados, sem identificadores pessoais. Começo no modo extrativo para tornar a demonstração acessível sem chave. Para demonstrar LLM real, seleciono OpenAI no painel ou executo o bloco opcional do notebook de RAG.",
+            "Eu registro somente dados encenados, sem identificadores pessoais. Começo no modo extrativo para tornar a demonstração acessível sem chave. Para demonstrar LLM real, seleciono OpenAI no painel ou executo o bloco opcional da parte de RAG.",
             """
     case = Atendimento(idade=28, pressao_sistolica=120, pressao_diastolica=80,
         glicemia_mg_dl=126, temperatura_c=36.7, frequencia_cardiaca=76,
@@ -322,6 +327,34 @@ make(
     "03_fluxo_e_revisao.ipynb",
 )
 
-print(
-    "Três notebooks gerados. Cada célula de código possui explicação anterior em primeira pessoa."
+book = PARTS[0]
+book.cells[0].source = (
+    "# Guardiã AI — apoio ao atendimento de gestantes\n\n"
+    "Eu executo o projeto completo neste único notebook: dados, treinamento, explicabilidade, "
+    "RAG, avaliação, fluxo com revisão humana e testes. Executo de cima para baixo, em CPU. "
+    "A geração paga pela OpenAI é opcional e fica desativada por padrão.\n\n"
+    "**Projeto acadêmico: uso apenas dados públicos e casos fictícios. Não há validação clínica.**\n\n"
+    "O painel web é executado localmente com Docker, conforme o README. "
+    "Neste notebook eu demonstro o mesmo fluxo pelo pacote Python compartilhado."
 )
+book.cells[1].source += (
+    " Eu preparo o PyTorch apenas para CPU e removo torchvision/torchaudio, que não são "
+    "usados neste projeto. Se o Colab solicitar reinício após instalar os pacotes, "
+    "eu reinicio a sessão e executo esta célula novamente antes de continuar."
+)
+cells = book.cells[:3]
+for section, part in enumerate(PARTS, 1):
+    title = part.cells[0].source.splitlines()[0].removeprefix("# ")
+    if section == 1:
+        title = "Dados e modelos"
+    cells.append(nbf.v4.new_markdown_cell(f"# Parte {section} — {title}"))
+    for cell in part.cells[3:-1]:
+        if cell.cell_type == "markdown":
+            first, rest = cell.source.split("\n", 1)
+            cell.source = "## " + first.split(". ", 1)[1] + "\n" + rest
+        cells.append(cell)
+cells.append(PARTS[-1].cells[-1])
+book.cells = cells
+book.metadata["colab"]["name"] = "Guardia_AI_completo.ipynb"
+nbf.write(book, ROOT / "notebooks/Guardia_AI_completo.ipynb")
+print("Notebook único gerado, com explicação antes de cada bloco Python.")

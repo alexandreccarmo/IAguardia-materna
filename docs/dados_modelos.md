@@ -51,4 +51,4 @@ python -m guardia report
 
 `reports/metrics.json` registra SHA-256 do CSV, seed, tamanhos e sobreposição de partições, parâmetros escolhidos, métricas e intervalo. `artifacts/split.json` preserva índices da base tratada. Gráficos e PDF são produzidos por código; não se deve copiar manualmente métricas antigas para as conclusões.
 
-O notebook 01 discute distribuições, medianas por classe, correlações e erros observados. Uma diferença entre grupos não demonstra causalidade. Ausência de informação não é evidência de ausência de doença.
+O parte de dados e modelos do notebook completo discute distribuições, medianas por classe, correlações e erros observados. Uma diferença entre grupos não demonstra causalidade. Ausência de informação não é evidência de ausência de doença.
