@@ -91,7 +91,7 @@ def make(title, introduction, steps, name):
         )
     cells.append(
         nbf.v4.new_markdown_cell(
-            "## Minha revisão\n\nAntes de entregar, eu confiro cada saída, registro o que os resultados mostram e também o que eles não permitem concluir. Eu versiono o notebook revisado no Git; salvar no Drive não atualiza o GitHub automaticamente. As saídas publicadas não devem conter credenciais ou dados pessoais."
+            "## Conclusões e limitações\n\nNeste projeto, eu integro classificação de dados estruturados, explicabilidade com SHAP, recuperação de documentos oficiais e um fluxo com revisão humana persistente. A aplicação web e este notebook utilizam o mesmo pacote Python.\n\nA avaliação separa perfis entre treino e teste e compara os classificadores com uma referência de classe majoritária. Os rótulos da base UCI não representam desfechos clínicos prospectivos; por isso, os resultados não comprovam capacidade de prever complicações em gestantes brasileiras.\n\nNa recuperação, eu comparo BM25 e FAISS + BM25 pelas mesmas perguntas de referência. As métricas medem o encontro de fontes e páginas, sem comprovar a qualidade clínica das respostas. A avaliação opcional da OpenAI exporta respostas com e sem RAG para análise humana; notas não preenchidas não são tratadas como evidência de melhoria.\n\nO fluxo mantém os atendimentos fictícios pendentes até uma revisão explícita. Os testes verificam o comportamento do software e seus contratos; não substituem validação clínica. O OCR Azure permanece opcional e sua integração real não foi validada com credenciais neste ambiente.\n\n## Aplicação web local\n\nO notebook demonstra treinamento, avaliação e fluxo pelo código Python. Para utilizar os formulários e consultar o histórico, eu executo a aplicação na minha máquina com Docker, seguindo o README, e acesso **http://localhost:8501**.\n\nA execução no Colab não inicia o painel da minha máquina nem transfere automaticamente os modelos e atendimentos. O Docker prepara seus próprios artefatos e mantém o histórico em volumes locais. A chave cadastrada nos Secrets do Colab também não é transferida: para geração real no painel, eu configuro o arquivo `.env` local.\n\nO código e as instruções de reprodução estão no GitHub. A cópia salva no Drive é independente do repositório."
         )
     )
     notebook.cells = cells
@@ -160,7 +160,7 @@ make(
         ),
         (
             "Interpreto gráficos e erros",
-            "Eu observo as distribuições, a correlação e as matrizes de confusão produzidas nesta execução. Na matriz, as linhas são os rótulos observados e as colunas os previstos. Examino especialmente os casos high risk classificados em outras classes, sem ignorar o custo dos falsos positivos. Eu descrevo diferenças observadas, em vez de escrever apenas o que esperava encontrar.",
+            "Eu observo as distribuições, a correlação e as matrizes de confusão produzidas nesta execução. Na matriz, as linhas são os rótulos observados e as colunas os previstos. Examino especialmente os casos high risk classificados em outras classes, sem ignorar o custo dos falsos positivos. As diferenças entre as classes e os erros observados descrevem o comportamento do modelo nesta base; não demonstram relações causais ou desempenho em outros serviços de saúde.",
             """
     from IPython.display import Image, display
     for filename in ["classes.png", "distributions.png", "correlations.png", "confusion_matrices.png"]:
@@ -192,7 +192,7 @@ make(
     [
         (
             "Examino as fontes",
-            "Eu confiro URLs, edições e páginas do recorte. O guia de violência está identificado como versão preliminar, informação que precisa continuar visível para quem consulta a aplicação.",
+            "Eu confiro URLs, edições e páginas do recorte. O guia de violência está identificado como versão preliminar, informação apresentada junto às fontes no notebook e na aplicação.",
             """
     import json
     from guardia.config import DATA, ARTIFACTS, REPORTS
@@ -257,8 +257,8 @@ make(
     """,
         ),
         (
-            "Preparo uma avaliação real da LLM",
-            "Eu só ativo este bloco quando tiver chave e aceitar o consumo da API. No Colab, cadastro OPENAI_API_KEY nos Secrets. São duas chamadas por caso: com e sem RAG. As notas ficam vazias para revisão humana de correção, fundamentação, completude e abstenção. Não concluo que houve melhora apenas porque o formato está correto.",
+            "Avalio a LLM com e sem RAG (opcional)",
+            "Eu disponibilizo a avaliação real como uma etapa opcional, que requer chave OpenAI e consome a API. No Colab, cadastro OPENAI_API_KEY nos Secrets. São duas chamadas por caso: com e sem RAG. As notas ficam vazias para revisão humana de correção, fundamentação, completude e abstenção. Não concluo que houve melhora apenas porque o formato está correto.",
             """
     import os
     EXECUTAR_LLM_REAL = False  # Eu altero conscientemente para True quando quiser executar a avaliação paga.

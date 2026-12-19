@@ -110,6 +110,18 @@ O notebook importa o mesmo pacote da aplicação e registra o commit executado. 
 
 Salvar no Drive **não** atualiza o GitHub. O runtime do Colab é temporário; exporte resultados que queira conservar. Docker roda na máquina do avaliador; Colab não hospeda o painel.
 
+## Do notebook para o painel web
+
+O Colab permite executar e revisar os experimentos. Para usar a interface, execute na sua máquina, na pasta do projeto:
+
+```bash
+docker compose up -d --build
+```
+
+Abra **http://localhost:8501**. No menu **Novo atendimento**, selecione o provedor, preencha um caso fictício e envie para análise. Confira a classificação, as fontes e as perguntas de revisão; depois registre a revisão humana. O menu **Histórico e auditoria** permite consultar os atendimentos locais.
+
+Notebook e painel compartilham o código, mas usam ambientes e arquivos independentes. Não é necessário executar o Colab antes de iniciar o Docker: o painel prepara seus próprios modelos e índice. Os atendimentos feitos no Colab não aparecem automaticamente no painel. Para usar OpenAI no painel, configure o `.env` local; os Secrets do Colab não são transferidos.
+
 ## Arquitetura e fluxo funcional
 
 ```mermaid
