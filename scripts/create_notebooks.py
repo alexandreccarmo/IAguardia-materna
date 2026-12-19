@@ -8,6 +8,7 @@ import nbformat as nbf
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = []
 SETUP = """
+import importlib
 import os
 import subprocess
 import sys
@@ -52,6 +53,14 @@ else:
     ROOT = next(p for p in [Path.cwd(), Path.cwd().parent] if (p / "pyproject.toml").exists())
 
 os.chdir(ROOT)
+# Eu disponibilizo o pacote nesta sessão, sem depender de reiniciar o kernel
+# para carregar o caminho criado pela instalação editável.
+source_path = str(ROOT / "src")
+if source_path not in sys.path:
+    sys.path.insert(0, source_path)
+importlib.invalidate_caches()
+guardia = importlib.import_module("guardia")
+print("Pacote do projeto disponível:", guardia.__file__)
 os.environ.setdefault("HF_HOME", str(ROOT / "artifacts/hf_cache"))
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 print("Python:", sys.version.split()[0])
